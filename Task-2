@@ -1,0 +1,74 @@
+Build a Form That Displays Input Data Dynamically 
+Example: Live Form Preview 
+import { useState } from "react"; 
+function UserForm() { 
+const [name, setName] = useState(""); 
+7 | P a g e | Notes: Week -3–Day-3 | DR. C. V. RAMAN UNIVERISITY, KHANDWA (M.P.) 
+MERN Full Stack Internship Program (3 Months) | Contact: +91-9691-57-3040 
+const [email, setEmail] = useState(""); 
+return ( 
+<div> 
+<h2>Registration Form</h2> 
+<input 
+type="text" 
+placeholder="Enter Name" 
+onChange={(e) => setName(e.target.value)} 
+/> 
+<input 
+type="email" 
+placeholder="Enter Email" 
+onChange={(e) => setEmail(e.target.value)} 
+/> 
+<h3>Live Preview:</h3> 
+<p>Name: {name}</p> 
+<p>Email: {email}</p> 
+</div> 
+); 
+} 
+export default UserForm;
+
+
+UserForm.js
+import { useState } from "react";
+
+function UserForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  return (
+    <div>
+      <h2>Registration Form</h2>
+
+      <input
+        type="text"
+        placeholder="Enter Name"
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <input
+        type="email"
+        placeholder="Enter Email"
+        onChange={(e) => setEmail(e.target.value)}
+      />
+
+      <h3>Live Preview:</h3>
+      <p>Name: {name}</p>
+      <p>Email: {email}</p>
+    </div>
+  );
+}
+
+export default UserForm;
+
+Use it inside App.js
+import UserForm from "./components/UserForm";
+
+function App() {
+  return (
+    <div>
+      <UserForm />
+    </div>
+  );
+}
+
+export default App;
